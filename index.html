@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel de Despesas</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar Esquerda -->
+      <aside class="sidebar">
+        <h1 class="sidebar-titulo">Resumo</h1>
+
+        <!-- Card de Total Geral -->
+        <div class="card card-total">
+          <h2 class="card-label">Total Geral</h2>
+          <div id="totalGeral" class="card-valor">R$ 0,00</div>
+        </div>
+
+        <!-- Resumo por Categoria -->
+        <div class="card">
+          <h2 class="card-label">Por Categoria</h2>
+          <ul id="categoriasTotal" class="categorias-lista">
+            <!-- Preenchido dinamicamente pelo TypeScript -->
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Área Principal -->
+      <main class="main-content">
+        <header class="header">
+          <h1>Painel de Despesas</h1>
+          <p>Gerencie suas despesas de forma simples e intuitiva</p>
+        </header>
+
+        <!-- Card de Adicionar Despesa -->
+        <section class="card card-formulario">
+          <h2 class="card-label">Adicionar Despesa</h2>
+          <form class="formulario" onsubmit="return false;">
+            <div class="form-group">
+              <label for="inputTitulo">Título</label>
+              <input
+                type="text"
+                id="inputTitulo"
+                placeholder="Ex: Café na padaria"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="inputValor">Valor (R$)</label>
+              <input
+                type="number"
+                id="inputValor"
+                placeholder="0,00"
+                step="0.01"
+                min="0"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="selectCategoria">Categoria</label>
+              <select id="selectCategoria" required>
+                <option value="Alimentação">Alimentação</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Lazer">Lazer</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+
+            <button type="button" id="btnAdicionar" class="btn btn-primary">
+              Adicionar
+            </button>
+          </form>
+        </section>
+
+        <!-- Lista de Despesas -->
+        <section class="card card-lista">
+          <h2 class="card-label">Despesas</h2>
+          <ul id="despesasLista" class="despesas-lista">
+            <!-- Preenchido dinamicamente pelo TypeScript -->
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
